@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-import { useEffect, useState } from "react";
+import { toast } from "react-toastify"; 
 import axios from "../utils/axios";
 
 const Register = () => {
@@ -14,14 +13,13 @@ const Register = () => {
 
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState(null);
   const submitHandler = async (data) => {
     const { name, email, password } = data;
 
     try {
       const response = await axios.post("/register", { email, password, name });
 
-      if (response.status === 200) {
+      if (response.status === 201) {
         toast.success(response.data.message || "Register successful");
         navigate("/login");
       } else {
@@ -59,7 +57,7 @@ const Register = () => {
             className="w-full p-3 border border-zinc-600 rounded bg-zinc-700 text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <small className="text-red-300 my-4">
-            {errors.name && "Name is required"}
+            {errors.name && "Email is required"}
           </small>
           <input
             type="password"
@@ -68,7 +66,7 @@ const Register = () => {
             className="w-full p-3 border border-zinc-600 rounded bg-zinc-700 text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <small className="text-red-300 my-4">
-            {errors.name && "Name is required"}
+            {errors.name && "Password is required"}
           </small>
           <button
             type="submit"

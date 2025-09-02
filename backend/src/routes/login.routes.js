@@ -8,19 +8,20 @@ router.get('/', (req, res) => {
 })
 
 router.post('/', async (req, res) => {
-    const { email, password } = req.body;
-    let user = await userModel.findOne({ email: email });
 
-    console.log(user)
+    try {
+        const { email, password } = req.body;
+        let user = await userModel.findOne({ email: email });
 
-    if(!user) return res.status(401).json({ error: "Invalid credentials" });
+        if (!user) throw new Error('Invalid credentials');
 
-    if(user.password === password){
-        res.json({message : "Login Successfull", user: user});
-    }else{
-        res.status(401).json({error:"Invalid credentials"})
+        if (user.password === password) {
+            res.status(200).json({ message: "Login Successfull", user: user });
+        } 
+        else throw new Error('Invalid credentials');
+    } catch (err) {
+        return res.status(401).json({ error: err.message});
     }
-
 })
 
 

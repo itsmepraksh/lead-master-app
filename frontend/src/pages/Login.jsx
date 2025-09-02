@@ -1,11 +1,9 @@
-import axios from "../utils/axios";
-import { useEffect, useState } from "react";
+import axios from "../utils/axios"; 
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-const Login = () => {
-  const [formData, setFormData] = useState(null);
+const Login = () => { 
 
   const navigate = useNavigate();
 
@@ -24,49 +22,18 @@ const Login = () => {
 
       if (response.status === 200) {
         toast.success(response.data.message || "Login successful");
-        navigate("/exam_start");
+        navigate("/exam");
       } else {
         toast.error("Invalid credentials");
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || "Login failed");
+      toast.error(err.response?.data?.error || "Login failed");
       console.error("Login error:", err);
     }
 
     reset();
   };
-
-  // useEffect(() => {
-  //   const renderData = async () => {
-  //     if (formData != null) {
-  //       console.log(formData);
-  //       let { email, password } = formData;
-
-  //       try {
-  //         const response = await axios.post("/login", {
-  //           email,
-  //           password,
-  //         });
-
-  //         if(response){
-  //           console.log("response", response.data);
-  //           toast.success(response.data.message);
-  //           navigate("/exam_start");
-  //         }
-  //         else{
-  //            throw new err("Invalid credentials")
-  //         }
-
-  //       } catch (err) {
-  //         toast.error("something got wrong");
-  //         console.error("Error", err);
-  //       }
-  //     }
-  //   };
-
-  //   renderData();
-  // }, [formData]);
-
+ 
   return (
     <div className="flex h-[88vh] items-center justify-center bg-zinc-900">
       <div className="w-full max-w-[90%] bg-zinc-800 p-8 rounded-lg shadow-md">
@@ -81,7 +48,7 @@ const Login = () => {
             className="w-full p-3 border border-zinc-600 rounded bg-zinc-700 text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <small className="text-red-300 my-4">
-            {errors.email && "Name is required"}
+            {errors.email && "Email is required"}
           </small>
           <input
             type="password"

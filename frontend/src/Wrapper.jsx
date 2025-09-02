@@ -4,9 +4,9 @@ import { createContext, useState } from "react"
 export const appContext = createContext()
 
 const Wrapper = (props) => {
-    const [userData, setUserData] = useState([])
+    const [resultData, setResultData] = useState(null)
   return (
-    <appContext.Provider value={[userData,setUserData]}>
+    <appContext.Provider value={[resultData, setResultData]}>
         {props.children}
     </appContext.Provider >
   )

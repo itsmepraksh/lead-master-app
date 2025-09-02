@@ -43,7 +43,7 @@ const Footer = () => {
          LinkedIn
       </Link>
       <Link
-        to="https://twitter.com/your-twitter-id"
+        to="https://x.com/itsmepraksh"
         target="_blank"
         rel="noopener noreferrer"
         className="hover:text-white hover:scale-[1.1] transition cursor-pointer "
